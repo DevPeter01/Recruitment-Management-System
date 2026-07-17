@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Recruitment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Recruitment System</h1>
+            <nav>
+                <a href="admin-dashboard.html" class="active">Dashboard</a>
+                <a href="jobs.html">Manage Jobs</a>
+                <a href="applications.html">Manage Applications</a>
+            </nav>
+            <div id="userInfo"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>Admin Control Panel</h2>
+            <p>Monitor applications and manage job openings across the organization.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="glass-container stat-card">
+                <div class="stat-info">
+                    <h3>Active Jobs</h3>
+                    <p id="totalJobs">-</p>
+                </div>
+                <div class="stat-icon">💼</div>
+            </div>
+
+            <div class="glass-container stat-card">
+                <div class="stat-info">
+                    <h3>Total Applications</h3>
+                    <p id="totalApplications">-</p>
+                </div>
+                <div class="stat-icon">📄</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; flex-wrap: wrap;">
+            <div class="glass-container card-section" style="margin-bottom: 0;">
+                <div class="card-section-header">
+                    <h2>Recent Job Applications</h2>
+                    <a href="applications.html" class="btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; text-decoration: none;">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Job Title</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentApplicationsTable">
+                            <tr>
+                                <td colspan="4" class="text-center">Loading applications...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-container card-section" style="margin-bottom: 0;">
+                <div class="card-section-header">
+                    <h2>Recent Jobs</h2>
+                    <a href="jobs.html" class="btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; text-decoration: none;">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Department</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentJobsTable">
+                            <tr>
+                                <td colspan="2" class="text-center">Loading jobs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Recruitment Management System. Built for Project Review.</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+    <script>
+        // Guard page to only allow ADMIN
+        guardPage(["ADMIN"]);
+        renderNavbarUser();
+
+        // Load dashboard stats
+        window.onload = loadDashboardStats;
+    </script>
+</body>
+</html>

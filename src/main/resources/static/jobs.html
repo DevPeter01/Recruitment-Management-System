@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs Feed - Recruitment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Recruitment System</h1>
+            <nav id="roleNav">
+                <!-- Dynamically injected based on role -->
+            </nav>
+            <div id="userInfo"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h2 id="pageTitle">Job Openings</h2>
+                <p id="pageDescription">Browse and apply for opportunities.</p>
+            </div>
+            <button id="addJobBtn" class="btn-primary" onclick="openJobModal()" style="display: none;">💼 Add New Job</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="glass-container filter-bar">
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Search by Job Title or Department..." onkeyup="filterJobs()">
+            </div>
+            <select id="locationFilter" class="filter-select" onchange="filterJobs()">
+                <option value="">All Locations</option>
+            </select>
+        </div>
+
+        <div id="jobsFeed" class="jobs-feed">
+            <!-- Jobs will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <!-- Job Modals (Add / Edit) -->
+    <div id="jobModal" class="modal">
+        <div class="glass-container modal-content">
+            <button class="modal-close" onclick="closeJobModal()">&times;</button>
+            <h2 id="modalTitle" style="color: var(--secondary); margin-bottom: 1.5rem;">Create New Job</h2>
+            <form id="jobForm" onsubmit="saveJob(event)" style="box-shadow: none; padding: 0; margin-bottom: 0;">
+                <input type="hidden" id="jobId">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="e.g., Senior Java Developer" required>
+                </div>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" placeholder="e.g., Engineering" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="e.g., New York, NY" required>
+                </div>
+                <div class="form-group">
+                    <label for="salary">Annual Salary ($)</label>
+                    <input type="number" id="salary" placeholder="e.g., 95000" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Job Description</label>
+                    <textarea id="description" rows="5" placeholder="Enter key responsibilities and requirements..." required></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="button" class="btn-secondary" onclick="closeJobModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Recruitment Management System. Built for Project Review.</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+    <script src="js/candidate.js"></script>
+    <script>
+        // Guard page to allow both roles
+        const currentUser = guardPage(["ADMIN", "CANDIDATE"]);
+        renderNavbarUser();
+
+        // Dynamically setup layout and navbar based on active role
+        const roleNav = document.getElementById("roleNav");
+        if (currentUser && currentUser.role === "ADMIN") {
+            roleNav.innerHTML = `
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="jobs.html" class="active">Manage Jobs</a>
+                <a href="applications.html">Manage Applications</a>
+            `;
+            document.getElementById("addJobBtn").style.display = "block";
+            document.getElementById("pageTitle").innerText = "Manage Job Openings";
+            document.getElementById("pageDescription").innerText = "Create, modify, and delete active job posts.";
+            
+            // Load admin jobs list
+            window.onload = loadAdminJobsList;
+        } else if (currentUser && currentUser.role === "CANDIDATE") {
+            roleNav.innerHTML = `
+                <a href="candidate-dashboard.html">Dashboard</a>
+                <a href="jobs.html" class="active">Available Jobs</a>
+                <a href="applications.html">My Applications</a>
+            `;
+            // Load candidate jobs list (with apply tracking)
+            window.onload = function() {
+                loadCandidateJobsList(currentUser.userId);
+            };
+        }
+    </script>
+</body>
+</html>

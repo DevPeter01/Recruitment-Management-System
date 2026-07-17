@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Register - Recruitment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <div class="container" style="display: flex; align-items: center; justify-content: center; min-height: 90vh; margin-top: 2rem; margin-bottom: 2rem;">
+        <div class="glass-container auth-wrapper" style="max-width: 550px;">
+            <div class="auth-title">
+                <h2>Candidate Registration</h2>
+                <p>Create your account and find your dream job</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="qualification">Highest Qualification</label>
+                    <input type="text" id="qualification" placeholder="e.g., B.Tech Computer Science" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Skills (comma separated)</label>
+                    <input type="text" id="skills" placeholder="e.g., Java, Spring Boot, SQL" required>
+                </div>
+
+                <div style="border-top: 1px solid var(--border); margin: 1.5rem 0; padding-top: 1rem;">
+                    <div class="form-group">
+                        <label for="username">Login Username</label>
+                        <input type="text" id="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Login Password</label>
+                        <input type="password" id="password" placeholder="Create a password" required>
+                    </div>
+                </div>
+
+                <div id="errorMessage" style="color: #ef4444; font-size: 0.85rem; margin-top: 0.5rem; text-align: center; display: none;"></div>
+                <div id="successMessage" style="color: #10b981; font-size: 0.85rem; margin-top: 0.5rem; text-align: center; display: none;"></div>
+
+                <button type="submit" class="btn-primary btn-block">Register Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Recruitment Management System. Built for Project Review.</p>
+    </footer>
+
+    <script>
+        // Redirect if already logged in
+        redirectIfLoggedIn();
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const errorDiv = document.getElementById("errorMessage");
+            const successDiv = document.getElementById("successMessage");
+            errorDiv.style.display = "none";
+            successDiv.style.display = "none";
+
+            const candidate = {
+                fullName: document.getElementById("fullName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                qualification: document.getElementById("qualification").value.trim(),
+                skills: document.getElementById("skills").value.trim(),
+                username: document.getElementById("username").value.trim(),
+                password: document.getElementById("password").value.trim()
+            };
+
+            fetch(CANDIDATE_API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(candidate)
+            })
+            .then(async response => {
+                if (!response.ok) {
+                    const errorMsg = await response.text();
+                    // If JSON returned, handle parsing
+                    try {
+                        const errData = JSON.parse(errorMsg);
+                        throw new Error(errData.message || "Failed to register candidate.");
+                    } catch (e) {
+                        throw new Error(errorMsg || "Failed to register candidate.");
+                    }
+                }
+                return response.json();
+            })
+            .then(data => {
+                successDiv.innerText = "Registration successful! Redirecting to login...";
+                successDiv.style.display = "block";
+                document.getElementById("registerForm").reset();
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 2000);
+            })
+            .catch(error => {
+                errorDiv.innerText = error.message;
+                errorDiv.style.display = "block";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications Panel - Recruitment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Recruitment System</h1>
+            <nav id="roleNav">
+                <!-- Dynamically injected based on role -->
+            </nav>
+            <div id="userInfo"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2 id="panelTitle">Applications Management</h2>
+            <p id="panelDescription">Track candidate submittals and update statuses.</p>
+        </div>
+
+        <div class="glass-container card-section">
+            <div class="table-responsive">
+                <table>
+                    <thead id="tableHead">
+                        <!-- Dynamically injected columns -->
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center">Loading applications...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Recruitment Management System. Built for Project Review.</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+    <script src="js/candidate.js"></script>
+    <script>
+        // Guard page to allow both roles
+        const currentUser = guardPage(["ADMIN", "CANDIDATE"]);
+        renderNavbarUser();
+
+        const roleNav = document.getElementById("roleNav");
+        const panelTitle = document.getElementById("panelTitle");
+        const panelDescription = document.getElementById("panelDescription");
+        const tableHead = document.getElementById("tableHead");
+
+        if (currentUser && currentUser.role === "ADMIN") {
+            roleNav.innerHTML = `
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="jobs.html">Manage Jobs</a>
+                <a href="applications.html" class="active">Manage Applications</a>
+            `;
+            panelTitle.innerText = "Manage Applications";
+            panelDescription.innerText = "Review candidate applications and update recruitment progression stages.";
+            tableHead.innerHTML = `
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Qualifications</th>
+                    <th>Skills</th>
+                    <th>Applied Job</th>
+                    <th>Applied Date</th>
+                    <th>Status Action</th>
+                    <th>Delete</th>
+                </tr>
+            `;
+            
+            // Load admin applications view
+            window.onload = loadAdminApplicationsList;
+        } else if (currentUser && currentUser.role === "CANDIDATE") {
+            roleNav.innerHTML = `
+                <a href="candidate-dashboard.html">Dashboard</a>
+                <a href="jobs.html">Available Jobs</a>
+                <a href="applications.html" class="active">My Applications</a>
+            `;
+            panelTitle.innerText = "My Applications";
+            panelDescription.innerText = "View your submitted job applications and active progress status.";
+            tableHead.innerHTML = `
+                <tr>
+                    <th>Job Title</th>
+                    <th>Department</th>
+                    <th>Location</th>
+                    <th>Salary</th>
+                    <th>Applied Date</th>
+                    <th>Application Status</th>
+                </tr>
+            `;
+
+            // Load candidate applications list
+            window.onload = function() {
+                loadCandidateApplicationsList(currentUser.userId);
+            };
+        }
+    </script>
+</body>
+</html>

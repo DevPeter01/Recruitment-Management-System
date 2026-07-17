@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - Recruitment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Recruitment System</h1>
+            <nav>
+                <a href="candidate-dashboard.html" class="active">Dashboard</a>
+                <a href="jobs.html">Available Jobs</a>
+                <a href="applications.html">My Applications</a>
+            </nav>
+            <div id="userInfo"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>Welcome to Your Career Hub</h2>
+            <p>Explore exciting opportunities, track applications, and level up your career.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="glass-container stat-card">
+                <div class="stat-info">
+                    <h3>Available Jobs</h3>
+                    <p id="totalJobsCount">-</p>
+                </div>
+                <div class="stat-icon">💼</div>
+            </div>
+
+            <div class="glass-container stat-card">
+                <div class="stat-info">
+                    <h3>My Submitted Applications</h3>
+                    <p id="myApplicationsCount">-</p>
+                </div>
+                <div class="stat-icon">📄</div>
+            </div>
+        </div>
+
+        <div class="glass-container card-section">
+            <div class="card-section-header">
+                <h2>Recent Application Trackers</h2>
+                <a href="applications.html" class="btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; text-decoration: none;">View All Statuses</a>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Department</th>
+                            <th>Applied Date</th>
+                            <th>Current Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidateApplicationsTable">
+                        <tr>
+                            <td colspan="4" class="text-center">Loading applications...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Recruitment Management System. Built for Project Review.</p>
+    </footer>
+
+    <script src="js/candidate.js"></script>
+    <script>
+        // Guard page to only allow CANDIDATE
+        const currentUser = guardPage(["CANDIDATE"]);
+        renderNavbarUser();
+
+        window.onload = function() {
+            if (currentUser) {
+                loadCandidateDashboard(currentUser.userId);
+            }
+        };
+    </script>
+</body>
+</html>
